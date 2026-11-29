@@ -74,10 +74,12 @@ public class Timeline<E> {
     }
     
     public boolean containsTimestamp(PersianDateTime dateTime) {
+        Objects.requireNonNull(dateTime, "dateTime cannot be null");
         return timeline.containsKey(dateTime);
     }
     
     public boolean containsEvent(E event) {
+        Objects.requireNonNull(event, "event cannot be null");
         return timeline.containsValue(event);
     }
     
