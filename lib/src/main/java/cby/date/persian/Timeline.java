@@ -19,10 +19,10 @@ public class Timeline<E> {
         return name;
     }
     
-    public void addEvent(PersianDateTime dateTime, E event) {
+    public E addEvent(PersianDateTime dateTime, E event) {
         Objects.requireNonNull(dateTime, "dateTime cannot be null");
         Objects.requireNonNull(event, "event cannot be null");
-        timeline.put(dateTime, event);
+        return timeline.put(dateTime, event);
     }
     
     public E removeEvent(PersianDateTime dateTime) {
@@ -55,5 +55,25 @@ public class Timeline<E> {
         return Collections.unmodifiableCollection(timeline.values());
     }
     
-    //TODO: add methods(size, toString, equals, etc.)
+    public int size() {
+        return timeline.size();
+    }
+    
+    @Override
+    public String toString() {
+        return name + ":{" + timeline.toString() + "}";
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Timeline<E> timeline = (Timeline<E>) o;
+        return Objects.equals(name, timeline.name) && Objects.equals(this.timeline, timeline);
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, timeline);
+    }
 }
