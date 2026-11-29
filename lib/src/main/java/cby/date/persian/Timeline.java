@@ -59,6 +59,18 @@ public class Timeline<E> {
         return timeline.size();
     }
     
+    public void clear() {
+        timeline.clear();
+    }
+    
+    public boolean containsTimestamp(PersianDateTime dateTime) {
+        return timeline.containsKey(dateTime);
+    }
+    
+    public boolean containsEvent(E event) {
+        return timeline.containsValue(event);
+    }
+    
     @Override
     public String toString() {
         return name + ":{" + timeline.toString() + "}";
