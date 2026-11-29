@@ -47,6 +47,16 @@ public class Timeline<E> {
         return entry == null ? null : entry.getValue();
     }
     
+    public PersianDateTime getFloorTimestamp(PersianDateTime dateTime) {
+        Objects.requireNonNull(dateTime, "dateTime cannot be null");
+        return timeline.floorKey(dateTime);
+    }
+    
+    public PersianDateTime getCeilTimestamp(PersianDateTime dateTime) {
+        Objects.requireNonNull(dateTime, "dateTime cannot be null");
+        return timeline.ceilingKey(dateTime);
+    }
+    
     public Set<PersianDateTime> timestamps() {
         return Collections.unmodifiableSet(timeline.keySet());
     }
